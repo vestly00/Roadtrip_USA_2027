@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>USA-roadtrip 2027</title>
+<meta name="claude:search" content="En reiseplan på norsk for en roadtrip fra Seattle til Los Angeles sommeren 2027. Viser dag for dag rute, kjøretid, overnattingssted og ting å se, som kort laget for mobil.">
+<style>
+:root{box-sizing:border-box;--bg:#f6f1e7;--card:#fff;--ink:#1d2a38;--mut:#5d6b78;--acc:#b3402f;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111820;--card:#1b2530;--ink:#eef1f4;--mut:#a7b4c0;--acc:#ff8a70}}
+:root[data-theme="dark"]{--bg:#111820;--card:#1b2530;--ink:#eef1f4;--mut:#a7b4c0;--acc:#ff8a70}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 16px}
+h1{font-size:2rem;margin:0;line-height:1.2}
+.sub{color:var(--mut);margin:6px 0 24px}
+article{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:12px;border-left:5px solid var(--acc)}
+.d{color:var(--acc);font-weight:700;font-size:.85rem}
+h2{font-size:1.1rem;margin:2px 0 6px}
+p{margin:4px 0}
+.m{color:var(--mut);font-size:.9rem}
+#flag{position:fixed;inset:0;z-index:-1;opacity:.22;pointer-events:none;background:repeating-linear-gradient(#b22234 0 7.69%,#fff 7.69% 15.38%);animation:roll 2.5s ease-out both}
+#flag div{width:55%;height:53.85%;background:#3c3b6e;color:#fff;display:grid;grid-template-columns:repeat(6,1fr);place-items:center;font-size:1.1rem}
+@keyframes roll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){#flag{animation:none}}
+.top{background:var(--card);border-radius:14px;padding:16px;margin-bottom:16px}
+a{color:var(--acc);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<div id="flag" aria-hidden="true"><div id="stars"></div></div>
+<div class="top">
+<h1>USA-roadtrip 2027</h1>
+<p class="sub">Seattle → Los Angeles · 20. juni – 5. juli · 8 stk, 2 biler<br>Planforslag. Kjøretidene er anslag.</p>
+</div>
+<div id="days"></div>
+</main>
+<script>
+document.getElementById('stars').innerHTML='<span>★</span>'.repeat(48);
+const days=[
+["Søn 20. juni","Lander i Seattle 13.45","30–45 min","Seattle","Hente leiebiler, Pike Place hvis vi orker"],
+["Man 21. juni","Seattle","Lite kjøring","Seattle","Pike Place, Space Needle, Kerry Park, havna"],
+["Tir 22. juni","Seattle → Mount Rainier","2–3 t","Mount Rainier","Paradise, fossefall, kort tur"],
+["Ons 23. juni","Mount Rainier","Lite–middels","Mount Rainier","Paradise, Reflection Lakes, fottur, Sunrise hvis åpent"],
+["Tor 24. juni","Mount St. Helens → Portland","3–6 t","Portland","Vulkanutsikt, Powell’s Books, mikrobryggeri"],
+["Fre 25. juni","Oregon-kysten → Bandon","5½–6½ t","Bandon","Heceta Head, sanddyner, sjøløver, Old Town"],
+["Lør 26. juni","Redwood → Eureka","4–5 t","Eureka","Boardman-kysten, Face Rock, kjempetrær"],
+["Søn 27. juni","Eureka → San Francisco","5–6 t","San Francisco","Avenue of the Giants"],
+["Man 28. juni","San Francisco","Lite kjøring","San Francisco","Golden Gate, Alcatraz, Pier 39, Chinatown"],
+["Tir 29. juni","San Francisco → Yosemite","4–5 t","Yosemite","Tunnel View, Bridalveil Fall, El Capitan"],
+["Ons 30. juni","Yosemite","Lite–middels","Yosemite","Yosemite Falls, sykling eller tur, Glacier Point hvis åpent"],
+["Tor 1. juli","Yosemite → Monterey","4–5 t","Monterey","Cannery Row og havna"],
+["Fre 2. juli","Big Sur → Cambria","3–4 t","Cambria","Carmel, Bixby Bridge, utsiktspunkter"],
+["Lør 3. juli","Cambria → Santa Monica","4–5 t","Santa Monica","Santa Barbara, Malibu, Santa Monica Pier"],
+["Søn 4. juli","🎆 4. juli i Los Angeles","Ingen kjøring","Santa Monica","Venice Beach, fyrverkeri i Marina del Rey"],
+["Man 5. juli","Santa Monica → LAX","30–60 min","Flyet hjem","Rolig formiddag, levere bilene ca. kl. 15"]];
+const M=(a,b,w)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+(w?'&waypoints='+encodeURIComponent(w):'');
+const info=[
+["Flyplassen → byen på I-5 eller SR 99.","Queen Anne, Fremont eller Ballard. Sjekk parkering til to biler.",M('SEA Airport','Seattle')],
+["Gå eller ta kollektivt, la bilene stå.","Samme sted.",""],
+["I-5 sør til Tacoma, SR 7 og SR 706 via Ashford.","Ashford eller Packwood. Hytte eller stort hus.",M('Seattle','Ashford, WA')],
+["SR 706 til Paradise, Stevens Canyon Road til Reflection Lakes.","Samme sted.",M('Ashford, WA','Reflection Lakes, WA','Paradise, Mount Rainier')],
+["US 12 vest, I-5 sør, avstikker på SR 504 til vulkanen.","Østsiden av Portland, med parkering.",M('Ashford, WA','Portland, OR','Coldwater Lake, WA')],
+["I-5 til Eugene, OR 126 til Florence, US 101 sør.","Hus nær Old Town i Bandon.",M('Portland, OR','Bandon, OR','Heceta Head Lighthouse')],
+["US 101 sør via Gold Beach, Brookings og Crescent City.","Eureka eller Arcata.",M('Bandon, OR','Eureka, CA','Crescent City, CA')],
+["US 101 sør, SR 254 (Avenue of the Giants), inn over Golden Gate.","Richmond eller Sunset med garasje. Daly City kan være rimeligere.",M('Eureka, CA','San Francisco, CA','Myers Flat, CA')],
+["Bruk kollektivt eller Uber i byen.","Samme sted.",""],
+["Bay Bridge, I-580, I-205 og SR 120.","I parken, eller El Portal eller Mariposa.",M('San Francisco, CA','Yosemite Valley')],
+["Gratis skyttelbuss i dalen. Glacier Point Road hvis åpen.","Samme sted.",""],
+["SR 140 til Merced, SR 152 vestover til kysten.","Monterey eller Seaside.",M('Yosemite Valley','Monterey, CA','Mariposa, CA')],
+["Highway 1 sørover. Sjekk at veien er åpen.","Cambria, eventuelt Morro Bay.",M('Monterey, CA','Cambria, CA','Bixby Creek Bridge')],
+["SR 1 og US 101 til Santa Barbara, Highway 1 via Malibu.","Santa Monica eller Venice, helst i gangavstand til stranden.",M('Cambria, CA','Santa Monica, CA','Santa Barbara, CA|Malibu, CA')],
+["Ingen kjøring. Gå, sykle eller ta Uber.","Samme sted.",""],
+["Lincoln Boulevard sørover til LAX.","Ingen, flyet hjem.",M('Santa Monica, CA','LAX Airport')]];
+document.getElementById('days').innerHTML=days.map(([d,r,k,o,g],i)=>`<article><div class="d">${d}</div><h2>${r}</h2><p>${g}</p><p class="m">🚗 ${k} · 🛏️ ${o}</p><p><b>Rute:</b> ${info[i][0]}</p><p><b>Bo:</b> ${info[i][1]}</p>${info[i][2]?`<p><a href="${info[i][2]}" target="_blank" rel="noopener">Åpne i kart</a></p>`:''}</article>`).join('');
+</script>
+</body>
+</html>
